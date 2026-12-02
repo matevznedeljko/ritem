@@ -1,17 +1,27 @@
 import { Link } from 'react-router'
 import Gumb from '../components/Gumb.jsx'
 import KarticaDogodka from '../components/KarticaDogodka.jsx'
-import { dogodki, kraji, zvrsti } from '../data/dogodki.js'
-import { razvrstiPoDatumu } from '../utils/oblikovanje.js'
+import { dogodki, zvrsti } from '../data/dogodki.js'
+import { regije } from '../data/regije.js'
+import { razvrstiPoDatumu, steviloDogodkov } from '../utils/oblikovanje.js'
 import './DomacaStran.css'
 
 const prihajajoci = razvrstiPoDatumu(dogodki).slice(0, 3)
 
+const steviloKrajev = new Set(dogodki.map((dogodek) => dogodek.kraj)).size
+
 const statistika = [
   { vrednost: dogodki.length, oznaka: 'dogodkov' },
   { vrednost: zvrsti.length, oznaka: 'glasbenih zvrsti' },
-  { vrednost: kraji.length, oznaka: 'krajev' },
+  { vrednost: regije.length, oznaka: 'regij' },
+  { vrednost: steviloKrajev, oznaka: 'krajev' },
 ]
+
+// Za vsako regijo preštejemo dogodke.
+const regijeSStevilom = regije.map((regija) => ({
+  naziv: regija.naziv,
+  stevilo: dogodki.filter((dogodek) => dogodek.regija === regija.naziv).length,
+}))
 
 function DomacaStran() {
   return (
@@ -59,6 +69,29 @@ function DomacaStran() {
             {prihajajoci.map((dogodek) => (
               <li key={dogodek.id}>
                 <KarticaDogodka dogodek={dogodek} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="odsek" aria-labelledby="regije-naslov">
+        <div className="vsebnik">
+          <div className="odsek__glava">
+            <div>
+              <h2 id="regije-naslov" className="odsek__naslov">
+                Brskaj po regijah
+              </h2>
+              <p className="regije__opis">Izberi regijo, ki jo lahko obiščeš, in poglej, kaj se dogaja v njenih krajih.</p>
+            </div>
+          </div>
+          <ul className="regije">
+            {regijeSStevilom.map((regija) => (
+              <li key={regija.naziv}>
+                <Link to={`/dogodki?regija=${encodeURIComponent(regija.naziv)}`} className="regije__povezava">
+                  <span className="regije__ime">{regija.naziv}</span>
+                  <span className="regije__stevilo">{steviloDogodkov(regija.stevilo)}</span>
+                </Link>
               </li>
             ))}
           </ul>

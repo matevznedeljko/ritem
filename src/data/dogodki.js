@@ -317,7 +317,3 @@ export const dogodki = [
   },
 ]
 
-// Seznam vseh krajev z dogodki (brez podvajanja), razvrščen po abecedi.
-export const kraji = [...new Set(dogodki.map((dogodek) => dogodek.kraj))].sort((a, b) =>
-  a.localeCompare(b, 'sl'),
-)

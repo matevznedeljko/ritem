@@ -23,3 +23,12 @@ export function formatirajCeno(cena) {
 export function razvrstiPoDatumu(seznam) {
   return [...seznam].sort((a, b) => a.datum.localeCompare(b.datum))
 }
+
+// Pravilna slovnična oblika besede "dogodek" glede na število (1 dogodek, 2 dogodka, 3 dogodki, 5 dogodkov).
+export function steviloDogodkov(stevilo) {
+  const ostanek = stevilo % 100
+  if (ostanek === 1) return `${stevilo} dogodek`
+  if (ostanek === 2) return `${stevilo} dogodka`
+  if (ostanek === 3 || ostanek === 4) return `${stevilo} dogodki`
+  return `${stevilo} dogodkov`
+}

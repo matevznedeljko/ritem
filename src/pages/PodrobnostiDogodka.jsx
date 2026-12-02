@@ -32,7 +32,20 @@ function PodrobnostiDogodka() {
   const podatki = [
     { oznaka: 'Datum', vrednost: <time dateTime={dogodek.datum}>{formatirajDatum(dogodek.datum)}</time> },
     { oznaka: 'Začetek', vrednost: `ob ${dogodek.ura}` },
-    { oznaka: 'Kraj', vrednost: dogodek.kraj },
+    {
+      oznaka: 'Regija',
+      vrednost: <Link to={`/dogodki?regija=${encodeURIComponent(dogodek.regija)}`}>{dogodek.regija}</Link>,
+    },
+    {
+      oznaka: 'Kraj',
+      vrednost: (
+        <Link
+          to={`/dogodki?regija=${encodeURIComponent(dogodek.regija)}&kraj=${encodeURIComponent(dogodek.kraj)}`}
+        >
+          {dogodek.kraj}
+        </Link>
+      ),
+    },
     { oznaka: 'Prizorišče', vrednost: dogodek.prizorisce },
     { oznaka: 'Vstopnina', vrednost: formatirajCeno(dogodek.cena) },
   ]

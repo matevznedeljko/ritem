@@ -102,6 +102,58 @@
   transform: translateY(-3px);
 }
 
+/* Regije */
+.regije__opis {
+  margin-top: var(--razmik-2);
+  color: var(--barva-besedilo-sibko);
+}
+
+.regije {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--razmik-3);
+  padding: 0;
+  list-style: none;
+}
+
+.regije__povezava {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--razmik-3);
+  height: 100%;
+  padding: var(--razmik-4) var(--razmik-5);
+  border: 1px solid var(--barva-rob);
+  border-left: 4px solid var(--barva-poudarek-2);
+  border-radius: var(--zaobljenost);
+  background-color: var(--barva-povrsina);
+  color: var(--barva-besedilo);
+  text-decoration: none;
+  transition:
+    background-color var(--prehod),
+    border-color var(--prehod),
+    color var(--prehod),
+    transform var(--prehod);
+}
+
+.regije__povezava:hover,
+.regije__povezava:focus-visible {
+  border-color: var(--barva-poudarek);
+  background-color: var(--barva-povrsina-2);
+  color: var(--barva-poudarek);
+  transform: translateX(4px);
+}
+
+.regije__ime {
+  font-weight: 700;
+}
+
+.regije__stevilo {
+  flex-shrink: 0;
+  color: var(--barva-besedilo-sibko);
+  font-size: var(--velikost-s);
+}
+
 /* Poziv za organizatorje */
 .poziv {
   display: flex;
@@ -134,6 +186,10 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
+  .regije {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .poziv {
     flex-direction: row;
     align-items: center;
@@ -149,5 +205,9 @@
 @media (min-width: 1280px) {
   .zvrsti {
     grid-template-columns: repeat(6, 1fr);
+  }
+
+  .regije {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
