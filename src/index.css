@@ -162,6 +162,16 @@ a:hover {
   padding-block: var(--razmik-7);
 }
 
+.stevilo-zadetkov {
+  margin-bottom: var(--razmik-4);
+  color: var(--barva-besedilo-sibko);
+  font-size: var(--velikost-s);
+}
+
+.stevilo-zadetkov strong {
+  color: var(--barva-besedilo);
+}
+
 .odsek__glava {
   display: flex;
   flex-wrap: wrap;

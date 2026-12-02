@@ -1,0 +1,47 @@
+.filter {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--razmik-2) var(--razmik-4);
+  margin-bottom: var(--razmik-4);
+  padding: var(--razmik-5) var(--razmik-4) var(--razmik-2);
+  border: 1px solid var(--barva-rob);
+  border-radius: var(--zaobljenost-velika);
+  background-color: var(--barva-povrsina);
+}
+
+.filter__ponastavi {
+  padding-bottom: var(--razmik-4);
+}
+
+@media (min-width: 768px) {
+  .filter {
+    grid-template-columns: repeat(2, 1fr);
+    padding-inline: var(--razmik-5);
+  }
+
+  .filter__iskanje {
+    grid-column: 1 / -1;
+  }
+
+  .filter__ponastavi {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+}
+
+@media (min-width: 1280px) {
+  .filter {
+    grid-template-columns: 2fr 1fr 1fr auto;
+    align-items: start;
+  }
+
+  .filter__iskanje {
+    grid-column: auto;
+  }
+
+  .filter__ponastavi {
+    grid-column: auto;
+    /* poravnava z vnosnimi polji (višina oznake) */
+    padding-top: 1.6rem;
+  }
+}
