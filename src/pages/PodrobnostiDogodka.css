@@ -1,0 +1,145 @@
+.podrobnosti {
+  padding-top: var(--razmik-5);
+}
+
+/* Drobtine */
+.drobtine ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--razmik-2);
+  margin-bottom: var(--razmik-5);
+  padding: 0;
+  color: var(--barva-besedilo-sibko);
+  font-size: var(--velikost-s);
+  list-style: none;
+}
+
+.drobtine li:not(:last-child)::after {
+  content: '/';
+  margin-left: var(--razmik-2);
+  color: var(--barva-rob);
+}
+
+.drobtine [aria-current='page'] {
+  color: var(--barva-besedilo);
+  font-weight: 600;
+}
+
+.podrobnosti__clanek {
+  display: grid;
+  gap: var(--razmik-5);
+}
+
+.podrobnosti__slika {
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  border: 1px solid var(--barva-rob);
+  border-radius: var(--zaobljenost-velika);
+}
+
+.podrobnosti__glavno {
+  display: flex;
+  flex-direction: column;
+  gap: var(--razmik-4);
+}
+
+.podrobnosti__znacke {
+  display: flex;
+  gap: var(--razmik-2);
+}
+
+.podrobnosti__naslov {
+  font-size: var(--velikost-xxl);
+}
+
+.podrobnosti__opis {
+  color: var(--barva-besedilo-sibko);
+  font-size: var(--velikost-l);
+}
+
+.podrobnosti__podatki {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--razmik-3);
+}
+
+.podrobnosti__podatek {
+  padding: var(--razmik-3) var(--razmik-4);
+  border: 1px solid var(--barva-rob);
+  border-radius: var(--zaobljenost);
+  background-color: var(--barva-povrsina);
+}
+
+.podrobnosti__podatek dt {
+  color: var(--barva-besedilo-sibko);
+  font-size: var(--velikost-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.podrobnosti__podatek dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.podrobnosti__podnaslov {
+  margin-top: var(--razmik-2);
+  font-size: var(--velikost-l);
+}
+
+.podrobnosti__izvajalci {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--razmik-2);
+  padding: 0;
+  list-style: none;
+}
+
+.podrobnosti__izvajalci li {
+  padding: var(--razmik-2) var(--razmik-4);
+  border-radius: var(--zaobljenost-polna);
+  background-color: var(--barva-povrsina-2);
+}
+
+.podrobnosti__gumbi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--razmik-3);
+  margin-top: var(--razmik-3);
+}
+
+.podrobnosti__podobni-naslov {
+  margin-bottom: var(--razmik-5);
+}
+
+.podrobnosti__ni-najdeno {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--razmik-4);
+  padding-top: var(--razmik-7);
+}
+
+@media (min-width: 768px) {
+  .podrobnosti__podatki {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .podrobnosti__clanek {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: var(--razmik-7);
+  }
+
+  .podrobnosti__slika {
+    position: sticky;
+    top: calc(var(--visina-glave) + var(--razmik-5));
+  }
+
+  .podrobnosti__podatki {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
