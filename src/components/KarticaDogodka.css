@@ -1,0 +1,95 @@
+.kartica {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--barva-rob);
+  border-radius: var(--zaobljenost-velika);
+  background-color: var(--barva-povrsina);
+  transition:
+    transform var(--prehod),
+    border-color var(--prehod),
+    box-shadow var(--prehod);
+}
+
+/* Celotna kartica reagira na hover in na fokus povezave v njej */
+.kartica:hover,
+.kartica:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--barva-poudarek);
+  box-shadow: var(--senca);
+}
+
+.kartica__slika {
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+}
+
+.kartica__vsebina {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--razmik-2);
+  padding: var(--razmik-4) var(--razmik-5) var(--razmik-5);
+}
+
+.kartica__znacke {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--razmik-2);
+}
+
+.kartica__naslov {
+  font-size: var(--velikost-l);
+}
+
+.kartica__povezava {
+  color: var(--barva-besedilo);
+  text-decoration: none;
+}
+
+/* Povezava razširjena čez celo kartico, da je klikljiva povsod */
+.kartica__povezava::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.kartica__povezava:hover {
+  color: var(--barva-poudarek-2);
+}
+
+.kartica__povezava:focus-visible {
+  outline: none;
+  color: var(--barva-poudarek-2);
+}
+
+.kartica__povezava:focus-visible::after {
+  outline: 3px solid var(--barva-fokus);
+  outline-offset: -3px;
+  border-radius: var(--zaobljenost-velika);
+}
+
+.kartica__podatki {
+  color: var(--barva-besedilo-sibko);
+  font-size: var(--velikost-s);
+}
+
+.kartica__opis {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--barva-besedilo-sibko);
+  font-size: var(--velikost-s);
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.kartica__cena {
+  margin-top: auto;
+  padding-top: var(--razmik-2);
+  color: var(--barva-poudarek-2);
+  font-weight: 700;
+}

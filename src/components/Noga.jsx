@@ -2,9 +2,9 @@ import { Link } from 'react-router'
 import Logotip from './Logotip.jsx'
 import './Noga.css'
 
-function Noga() {
-  const leto = new Date().getFullYear()
+const leto = new Date().getFullYear()
 
+function Noga() {
   return (
     <footer className="noga">
       <div className="vsebnik noga__vsebnik">

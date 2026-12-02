@@ -1,0 +1,36 @@
+.ni-najdeno {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--razmik-4);
+  padding-block: var(--razmik-8);
+  text-align: center;
+}
+
+.ni-najdeno__koda {
+  background: linear-gradient(90deg, var(--barva-poudarek), var(--barva-poudarek-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: var(--pisava-naslovi);
+  font-size: clamp(5rem, 25vw, 10rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ni-najdeno__naslov {
+  font-size: var(--velikost-xl);
+}
+
+.ni-najdeno__besedilo {
+  max-width: 32rem;
+  color: var(--barva-besedilo-sibko);
+}
+
+.ni-najdeno__gumbi {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--razmik-3);
+  margin-top: var(--razmik-3);
+}

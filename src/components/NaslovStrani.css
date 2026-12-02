@@ -1,0 +1,39 @@
+.naslov-strani {
+  padding-block: var(--razmik-6) var(--razmik-5);
+  border-bottom: 1px solid var(--barva-rob);
+  margin-bottom: var(--razmik-6);
+}
+
+.naslov-strani__vsebnik {
+  display: flex;
+  flex-direction: column;
+  gap: var(--razmik-4);
+}
+
+.naslov-strani__naslov {
+  font-size: var(--velikost-xl);
+}
+
+.naslov-strani__podnaslov {
+  max-width: 40rem;
+  margin-top: var(--razmik-2);
+  color: var(--barva-besedilo-sibko);
+}
+
+.naslov-strani__dodatno {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--razmik-3);
+}
+
+@media (min-width: 768px) {
+  .naslov-strani {
+    padding-block: var(--razmik-7) var(--razmik-6);
+  }
+
+  .naslov-strani__vsebnik {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
