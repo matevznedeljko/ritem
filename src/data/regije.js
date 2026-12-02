@@ -1,55 +1,49 @@
-// Slovenske statistične regije in kraji v njih – od mest do manjših krajev,
-// kjer potekajo veselice. Uporabljajo se pri filtriranju (najprej regija,
-// nato kraj) in v obrazcu za dodajanje dogodka.
+// Slovenske pokrajine (stare, tradicionalne regije) in kraji v njih – od mest
+// do manjših krajev, kjer potekajo veselice. Ljubljana z okolico je zaradi lege
+// na stiku Gorenjske, Notranjske in Dolenjske uvrščena v Osrednjo Slovenijo.
+// Uporabljajo se pri filtriranju (najprej regija, nato kraj) in v obrazcu.
 
 const seznamRegij = [
   {
+    naziv: 'Bela krajina',
+    kraji: ['Črnomelj', 'Metlika', 'Semič', 'Vinica'],
+  },
+  {
+    naziv: 'Dolenjska',
+    kraji: ['Dolenjske Toplice', 'Grosuplje', 'Kočevje', 'Kostanjevica na Krki', 'Krško', 'Litija', 'Mirna Peč', 'Novo mesto', 'Ribnica', 'Šentjernej', 'Trebnje', 'Velike Lašče', 'Žužemberk'],
+  },
+  {
     naziv: 'Gorenjska',
-    kraji: ['Begunje na Gorenjskem', 'Bled', 'Bohinj', 'Cerklje na Gorenjskem', 'Gorje', 'Jesenice', 'Kranj', 'Radovljica', 'Škofja Loka', 'Žiri'],
-  },
-  {
-    naziv: 'Goriška',
-    kraji: ['Ajdovščina', 'Cerkno', 'Idrija', 'Kanal', 'Kobarid', 'Most na Soči', 'Nova Gorica', 'Tolmin'],
-  },
-  {
-    naziv: 'Jugovzhodna Slovenija',
-    kraji: ['Črnomelj', 'Dolenjske Toplice', 'Kočevje', 'Metlika', 'Mirna Peč', 'Novo mesto', 'Semič', 'Šentjernej'],
+    kraji: ['Begunje na Gorenjskem', 'Bled', 'Bohinj', 'Cerklje na Gorenjskem', 'Domžale', 'Gorje', 'Jesenice', 'Kamnik', 'Kranj', 'Medvode', 'Moravče', 'Radovljica', 'Škofja Loka', 'Žiri'],
   },
   {
     naziv: 'Koroška',
     kraji: ['Črna na Koroškem', 'Dravograd', 'Mežica', 'Prevalje', 'Radlje ob Dravi', 'Ravne na Koroškem', 'Slovenj Gradec'],
   },
   {
-    naziv: 'Obalno-kraška',
-    kraji: ['Ankaran', 'Divača', 'Izola', 'Komen', 'Koper', 'Piran', 'Portorož', 'Sežana'],
+    naziv: 'Notranjska',
+    kraji: ['Cerknica', 'Ilirska Bistrica', 'Logatec', 'Nova vas (Bloke)', 'Pivka', 'Postojna', 'Stari trg pri Ložu', 'Vrhnika'],
   },
   {
-    naziv: 'Osrednjeslovenska',
-    kraji: ['Domžale', 'Grosuplje', 'Ig', 'Kamnik', 'Litija', 'Ljubljana', 'Medvode', 'Moravče', 'Velike Lašče', 'Vrhnika'],
+    naziv: 'Osrednja Slovenija',
+    kraji: ['Brezovica pri Ljubljani', 'Ig', 'Ljubljana', 'Škofljica'],
   },
   {
-    naziv: 'Podravska',
-    kraji: ['Cirkulane', 'Destrnik', 'Hoče', 'Kidričevo', 'Lenart', 'Maribor', 'Ormož', 'Ptuj', 'Ruše', 'Slovenska Bistrica'],
+    naziv: 'Prekmurje',
+    kraji: ['Beltinci', 'Cankova', 'Lendava', 'Moravske Toplice', 'Murska Sobota', 'Turnišče'],
   },
   {
-    naziv: 'Pomurska',
-    kraji: ['Beltinci', 'Cankova', 'Gornja Radgona', 'Lendava', 'Ljutomer', 'Moravske Toplice', 'Murska Sobota', 'Radenci', 'Turnišče'],
+    naziv: 'Primorska',
+    kraji: ['Ajdovščina', 'Ankaran', 'Cerkno', 'Divača', 'Idrija', 'Izola', 'Kanal', 'Kobarid', 'Komen', 'Koper', 'Most na Soči', 'Nova Gorica', 'Piran', 'Portorož', 'Sežana', 'Tolmin'],
   },
   {
-    naziv: 'Posavska',
-    kraji: ['Bizeljsko', 'Brežice', 'Kostanjevica na Krki', 'Krško', 'Radeče', 'Sevnica'],
-  },
-  {
-    naziv: 'Primorsko-notranjska',
-    kraji: ['Cerknica', 'Ilirska Bistrica', 'Nova vas (Bloke)', 'Pivka', 'Postojna', 'Stari trg pri Ložu'],
-  },
-  {
-    naziv: 'Savinjska',
-    kraji: ['Braslovče', 'Celje', 'Laško', 'Mozirje', 'Polzela', 'Rogaška Slatina', 'Slovenske Konjice', 'Šentjur', 'Šoštanj', 'Velenje', 'Žalec'],
-  },
-  {
-    naziv: 'Zasavska',
-    kraji: ['Hrastnik', 'Izlake', 'Kisovec', 'Trbovlje', 'Zagorje ob Savi'],
+    naziv: 'Štajerska',
+    kraji: [
+      'Bizeljsko', 'Braslovče', 'Brežice', 'Celje', 'Cirkulane', 'Destrnik', 'Gornja Radgona', 'Hoče', 'Hrastnik',
+      'Kidričevo', 'Laško', 'Lenart', 'Ljutomer', 'Maribor', 'Mozirje', 'Ormož', 'Polzela', 'Ptuj', 'Radenci',
+      'Rogaška Slatina', 'Ruše', 'Sevnica', 'Slovenska Bistrica', 'Slovenske Konjice', 'Šentjur', 'Šoštanj',
+      'Trbovlje', 'Velenje', 'Žalec',
+    ],
   },
 ]
 
