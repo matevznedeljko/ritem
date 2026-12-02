@@ -32,6 +32,7 @@ function UrediDogodek() {
     naziv: dogodek.naziv,
     vrsta: dogodek.vrsta,
     zvrst: dogodek.zvrst,
+    regija: dogodek.regija,
     kraj: dogodek.kraj,
     prizorisce: dogodek.prizorisce,
     datum: dogodek.datum,

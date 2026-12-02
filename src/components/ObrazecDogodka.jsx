@@ -4,6 +4,7 @@ import IzbirnoPolje from './IzbirnoPolje.jsx'
 import Gumb from './Gumb.jsx'
 import Obvestilo from './Obvestilo.jsx'
 import { vrsteDogodkov, zvrsti } from '../data/dogodki.js'
+import { imenaRegij, krajiVRegiji } from '../data/regije.js'
 import { fokusirajPrvoNapako, validirajDogodek } from '../utils/validacija.js'
 import './ObrazecDogodka.css'
 
@@ -11,6 +12,7 @@ const prazenDogodek = {
   naziv: '',
   vrsta: '',
   zvrst: '',
+  regija: '',
   kraj: '',
   prizorisce: '',
   datum: '',
@@ -30,7 +32,12 @@ function ObrazecDogodka({ zacetneVrednosti = prazenDogodek, urejanje = false, po
 
   function obSpremembi(dogodek) {
     const { name, value } = dogodek.target
-    setVrednosti((prej) => ({ ...prej, [name]: value }))
+    setVrednosti((prej) => {
+      const nove = { ...prej, [name]: value }
+      // Ob menjavi regije mora uporabnik kraj izbrati znova.
+      if (name === 'regija') nove.kraj = ''
+      return nove
+    })
     // Napaka pri polju izgine, ko ga uporabnik popravlja.
     if (napake[name]) {
       setNapake((prej) => ({ ...prej, [name]: undefined }))
@@ -105,14 +112,26 @@ function ObrazecDogodka({ zacetneVrednosti = prazenDogodek, urejanje = false, po
       <fieldset className="obrazec-dogodka__sklop">
         <legend>Kraj in čas</legend>
         <div className="obrazec-dogodka__mreza">
-          <VnosnoPolje
+          <IzbirnoPolje
+            id="regija"
+            oznaka="Regija"
+            obvezno
+            prazna="Izberi regijo"
+            moznosti={imenaRegij}
+            value={vrednosti.regija}
+            onChange={obSpremembi}
+            napaka={napake.regija}
+          />
+          <IzbirnoPolje
             id="kraj"
             oznaka="Kraj"
             obvezno
+            prazna={vrednosti.regija ? 'Izberi kraj' : 'Najprej izberi regijo'}
+            moznosti={krajiVRegiji(vrednosti.regija)}
             value={vrednosti.kraj}
+            disabled={!vrednosti.regija}
             onChange={obSpremembi}
             napaka={napake.kraj}
-            placeholder="npr. Ljubljana"
           />
           <VnosnoPolje
             id="prizorisce"
