@@ -2,6 +2,11 @@
 
 Seznam sprememb aplikacije Ritem. Najnovejše spremembe so na vrhu.
 
+## 2. 12. 2026 – 12 slovenskih regij
+
+- Aplikacija zdaj uporablja **12 regij**: Gorenjska, Goriška, Jugovzhodna Slovenija, Koroška, Obalno-kraška, Osrednjeslovenska, Podravje, Pomurje, Posavje, Primorsko-notranjska, Savinjska in Zasavje.
+- Vsi dodani kraji so ostali in so razporejeni v nove regije (skupaj 105 krajev).
+
 ## 2. 12. 2026 – stare slovenske pokrajine
 
 - Namesto 12 statističnih regij aplikacija zdaj uporablja **9 starih pokrajin**: Bela krajina, Dolenjska, Gorenjska, Koroška, Notranjska, Osrednja Slovenija, Prekmurje, Primorska in Štajerska.

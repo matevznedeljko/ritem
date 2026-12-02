@@ -2,7 +2,7 @@
 
 **Ritem** je spletna aplikacija, ki na enem mestu zbira glasbene festivale in koncerte po Sloveniji. Obiskovalci lahko brskajo po dogodkih, jih iščejo po nazivu ali izvajalcu ter filtrirajo po glasbeni zvrsti in kraju. Organizatorji lahko po registraciji dodajajo in urejajo svoje dogodke.
 
-Projekt je nastal pri predmetu Spletne aplikacije (Vaja 7 – frontend spletne aplikacije). Trenutno je izdelan samo uporabniški vmesnik; podatki so testni in se še ne shranjujejo v bazo. Izvajalci v testnih podatkih so resnični slovenski glasbeniki in ansambli (npr. Siddharta, Joker Out, Laibach, Perpetuum Jazzile, Vlado Kreslin, Modrijani, Ansambel Saša Avsenika), dogodki sami (datumi, cene, prizorišča) pa so izmišljeni. Aplikacija zajema 7 glasbenih zvrsti, od rocka do narodno-zabavne glasbe, ter dogodke v mestih in manjših krajih vseh 9 slovenskih pokrajin (Štajerska, Gorenjska, Primorska …).
+Projekt je nastal pri predmetu Spletne aplikacije (Vaja 7 – frontend spletne aplikacije). Trenutno je izdelan samo uporabniški vmesnik; podatki so testni in se še ne shranjujejo v bazo. Izvajalci v testnih podatkih so resnični slovenski glasbeniki in ansambli (npr. Siddharta, Joker Out, Laibach, Perpetuum Jazzile, Vlado Kreslin, Modrijani, Ansambel Saša Avsenika), dogodki sami (datumi, cene, prizorišča) pa so izmišljeni. Aplikacija zajema 7 glasbenih zvrsti, od rocka do narodno-zabavne glasbe, ter dogodke v mestih in manjših krajih vseh 12 slovenskih regij (Gorenjska, Podravje, Pomurje, Zasavje …).
 
 Kaj je novega v posamezni različici, je zapisano v [CHANGELOG.md](CHANGELOG.md).
 
@@ -16,7 +16,7 @@ Kaj je novega v posamezni različici, je zapisano v [CHANGELOG.md](CHANGELOG.md)
 - [x] Pregled vseh dogodkov v mreži kartic, razvrščenih po datumu
 - [x] Iskanje po nazivu dogodka in izvajalcih
 - [x] Filtriranje najprej po regiji, nato po kraju v tej regiji, ter po glasbeni zvrsti (filtri se shranijo v URL)
-- [x] Pregled dogodkov po starih slovenskih pokrajinah (Štajerska, Dolenjska, Prekmurje …)
+- [x] Pregled dogodkov po 12 slovenskih regijah
 - [x] Stran s podrobnostmi dogodka (datum, ura, prizorišče, cena, izvajalci, podobni dogodki)
 - [x] Obrazec za dodajanje in urejanje dogodka s preverjanjem podatkov
 - [x] Obrazca za prijavo in registracijo
@@ -51,7 +51,7 @@ Kaj je novega v posamezni različici, je zapisano v [CHANGELOG.md](CHANGELOG.md)
 src/
 ├── assets/       slike (plakati zvrsti v SVG)
 ├── components/   ponovno uporabne komponente (Gumb, KarticaDogodka, VnosnoPolje …)
-├── data/         testni podatki (dogodki.js) in pokrajine s kraji (regije.js)
+├── data/         testni podatki (dogodki.js) in regije s kraji (regije.js)
 ├── layouts/      skupna postavitev (Layout z glavo, nogo in Outlet)
 ├── pages/        strani aplikacije
 ├── utils/        pomožne funkcije (oblikovanje datumov, preverjanje obrazcev)
