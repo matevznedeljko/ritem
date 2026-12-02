@@ -43,19 +43,18 @@
 /* Vrste */
 .gumb--primarni {
   background-color: var(--barva-poudarek);
-  color: var(--barva-ozadje);
-  box-shadow: 0 6px 18px rgb(255 79 129 / 0.3);
+  color: var(--barva-na-poudarku);
 }
 
 .gumb--primarni:hover,
 .gumb--primarni:focus-visible {
   background-color: var(--barva-poudarek-2);
-  color: var(--barva-ozadje);
-  box-shadow: 0 8px 22px rgb(255 181 71 / 0.35);
+  color: var(--barva-na-poudarku);
+  box-shadow: var(--senca);
 }
 
 .gumb--sekundarni {
-  background-color: transparent;
+  background-color: var(--barva-povrsina);
   color: var(--barva-besedilo);
   border-color: var(--barva-rob);
 }
@@ -75,7 +74,7 @@
 .gumb--nevarni:hover,
 .gumb--nevarni:focus-visible {
   background-color: var(--barva-napaka);
-  color: var(--barva-ozadje);
+  color: var(--barva-na-poudarku);
 }
 
 /* Velikosti */

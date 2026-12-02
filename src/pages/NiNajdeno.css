@@ -8,10 +8,7 @@
 }
 
 .ni-najdeno__koda {
-  background: linear-gradient(90deg, var(--barva-poudarek), var(--barva-poudarek-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--barva-poudarek);
   font-family: var(--pisava-naslovi);
   font-size: clamp(5rem, 25vw, 10rem);
   font-weight: 800;

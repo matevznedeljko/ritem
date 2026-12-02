@@ -25,10 +25,7 @@
 }
 
 .uvod__poudarek {
-  background: linear-gradient(90deg, var(--barva-poudarek), var(--barva-poudarek-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--barva-poudarek);
 }
 
 .uvod__besedilo {
@@ -163,9 +160,7 @@
   padding: var(--razmik-6) var(--razmik-5);
   border: 1px solid var(--barva-rob);
   border-radius: var(--zaobljenost-velika);
-  background:
-    linear-gradient(135deg, rgb(255 79 129 / 0.18), rgb(255 181 71 / 0.08)),
-    var(--barva-povrsina);
+  background-color: var(--barva-poudarek-svetla);
 }
 
 .poziv__naslov {

@@ -76,7 +76,7 @@
   margin: 0;
   padding: var(--razmik-3) var(--razmik-4) var(--razmik-5);
   border-bottom: 1px solid var(--barva-rob);
-  background-color: var(--barva-ozadje);
+  background-color: var(--barva-povrsina);
   box-shadow: var(--senca);
   list-style: none;
   /* Zaprt meni je skrit tudi za tipkovnico (visibility) */
@@ -108,19 +108,26 @@
 .navigacija__povezava:hover,
 .navigacija__povezava:focus-visible {
   background-color: var(--barva-povrsina-2);
-  color: var(--barva-poudarek-2);
+  color: var(--barva-poudarek);
 }
 
 /* Aktivna povezava (NavLink doda razred "active") */
 .navigacija__povezava.active {
-  background-color: rgb(255 79 129 / 0.15);
+  background-color: var(--barva-poudarek-svetla);
   color: var(--barva-poudarek);
   box-shadow: inset 3px 0 0 var(--barva-poudarek);
 }
 
 .navigacija__povezava--poudarjena {
   border: 2px solid var(--barva-poudarek);
+  color: var(--barva-poudarek);
   text-align: center;
+}
+
+.navigacija__povezava--poudarjena:hover,
+.navigacija__povezava--poudarjena:focus-visible {
+  background-color: var(--barva-poudarek);
+  color: var(--barva-na-poudarku);
 }
 
 @media (min-width: 768px) {
@@ -148,7 +155,9 @@
   }
 
   .navigacija__povezava.active {
+    background-color: transparent;
     box-shadow: inset 0 -3px 0 var(--barva-poudarek);
+    border-radius: 0;
   }
 
   .navigacija__povezava--poudarjena {

@@ -9,16 +9,17 @@
 
 .logotip:hover,
 .logotip:focus-visible {
-  color: var(--barva-poudarek-2);
+  color: var(--barva-poudarek);
 }
 
 .logotip:hover .logotip__ikona {
-  transform: scale(1.08) rotate(-4deg);
+  transform: scale(1.06);
 }
 
 .logotip__ikona {
-  width: 2rem;
-  height: 2rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--barva-poudarek);
   transition: transform var(--prehod);
 }
 

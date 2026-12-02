@@ -41,8 +41,8 @@
 .polje__vnos:focus-visible {
   outline: none;
   border-color: var(--barva-fokus);
-  background-color: var(--barva-povrsina-2);
-  box-shadow: 0 0 0 3px rgb(255 209 102 / 0.3);
+  background-color: var(--barva-povrsina);
+  box-shadow: 0 0 0 3px var(--barva-poudarek-svetla);
 }
 
 textarea.polje__vnos {

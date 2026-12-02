@@ -13,6 +13,6 @@
 
 .znacka--poudarjena {
   border-color: transparent;
-  background-color: rgb(255 79 129 / 0.15);
+  background-color: var(--barva-poudarek-svetla);
   color: var(--barva-poudarek);
 }

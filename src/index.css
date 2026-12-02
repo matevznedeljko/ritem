@@ -6,23 +6,25 @@
    ========================================================= */
 
 :root {
-  /* Barve */
-  --barva-ozadje: #0f0d1a;
-  --barva-povrsina: #1a1730;
-  --barva-povrsina-2: #242043;
-  --barva-rob: #3a3563;
-  --barva-besedilo: #f5f3ff;
-  --barva-besedilo-sibko: #bdb8da;
-  --barva-poudarek: #ff4f81;
-  --barva-poudarek-2: #ffb547;
-  --barva-uspeh: #4ade80;
-  --barva-napaka: #ff7a7a;
-  --barva-info: #7cb4ff;
-  --barva-fokus: #ffd166;
+  /* Barve – umirjena svetla tema z eno poudarjeno barvo */
+  --barva-ozadje: #f6f7f9;
+  --barva-povrsina: #ffffff;
+  --barva-povrsina-2: #eef0f4;
+  --barva-rob: #dde1e8;
+  --barva-besedilo: #1c2027;
+  --barva-besedilo-sibko: #5a6170;
+  --barva-poudarek: #2f4fbf;
+  --barva-poudarek-2: #233c94;
+  --barva-poudarek-svetla: #e8edfb;
+  --barva-na-poudarku: #ffffff;
+  --barva-uspeh: #1f7a45;
+  --barva-napaka: #c0392b;
+  --barva-info: #2f4fbf;
+  --barva-fokus: #2f4fbf;
 
   /* Pisave */
   --pisava-osnovna: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --pisava-naslovi: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  --pisava-naslovi: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --velikost-xs: 0.8125rem;
   --velikost-s: 0.9375rem;
   --velikost-m: 1rem;
@@ -44,12 +46,12 @@
   --zaobljenost: 0.75rem;
   --zaobljenost-velika: 1.25rem;
   --zaobljenost-polna: 999px;
-  --senca: 0 12px 32px rgb(0 0 0 / 0.35);
+  --senca: 0 8px 24px rgb(28 32 39 / 0.08);
   --prehod: 200ms ease;
   --sirina-vsebine: 72rem;
   --visina-glave: 4rem;
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 *,
@@ -74,10 +76,6 @@ body {
   line-height: 1.6;
   color: var(--barva-besedilo);
   background-color: var(--barva-ozadje);
-  background-image:
-    radial-gradient(circle at 15% -10%, rgb(255 79 129 / 0.18), transparent 40%),
-    radial-gradient(circle at 100% 10%, rgb(255 181 71 / 0.1), transparent 35%);
-  background-repeat: no-repeat;
 }
 
 #root {
