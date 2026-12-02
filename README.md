@@ -1,16 +1,79 @@
-# React + Vite
+# Ritem – festivali in koncerti po Sloveniji
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Ritem** je spletna aplikacija, ki na enem mestu zbira glasbene festivale in koncerte po Sloveniji. Obiskovalci lahko brskajo po dogodkih, jih iščejo po nazivu ali izvajalcu ter filtrirajo po glasbeni zvrsti in kraju. Organizatorji lahko po registraciji dodajajo in urejajo svoje dogodke.
 
-Currently, two official plugins are available:
+Projekt je nastal pri predmetu Spletne aplikacije (Vaja 7 – frontend spletne aplikacije). Trenutno je izdelan samo uporabniški vmesnik; podatki so testni (vsi dogodki in izvajalci so izmišljeni) in se še ne shranjujejo v bazo.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Ciljni uporabniki
 
-## React Compiler
+- **Obiskovalci koncertov in festivalov**, ki iščejo glasbene dogodke v svoji okolici ali po vsej Sloveniji.
+- **Organizatorji dogodkov** (klubi, kulturni domovi, društva, glasbene skupine), ki želijo svoje dogodke predstaviti širši javnosti.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Načrtovane funkcionalnosti
 
-## Expanding the Oxlint configuration
+- [x] Pregled vseh dogodkov v mreži kartic, razvrščenih po datumu
+- [x] Iskanje po nazivu dogodka in izvajalcih
+- [x] Filtriranje po glasbeni zvrsti in kraju (filtri se shranijo v URL)
+- [x] Stran s podrobnostmi dogodka (datum, ura, prizorišče, cena, izvajalci, podobni dogodki)
+- [x] Obrazec za dodajanje in urejanje dogodka s preverjanjem podatkov
+- [x] Obrazca za prijavo in registracijo
+- [ ] Shranjevanje dogodkov v bazo podatkov (backend)
+- [ ] Prava prijava in registracija uporabnikov
+- [ ] Brisanje dogodkov in nalaganje lastnih plakatov
+- [ ] Seznam priljubljenih dogodkov za prijavljene uporabnike
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Strani
+
+| Pot                  | Stran                | Opis                                                 |
+| -------------------- | -------------------- | ---------------------------------------------------- |
+| `/`                  | Domača stran         | Uvod, prihajajoči dogodki, zvrsti, poziv organizatorjem |
+| `/dogodki`           | Seznam dogodkov      | Mreža kartic z iskanjem in filtri                    |
+| `/dogodki/:id`       | Podrobnosti dogodka  | Dinamična pot – prikaže dogodek glede na `id`        |
+| `/dogodki/:id/uredi` | Urejanje dogodka     | Obrazec, izpolnjen s podatki izbranega dogodka       |
+| `/dodaj-dogodek`     | Dodajanje dogodka    | Prazen obrazec za nov dogodek                        |
+| `/prijava`           | Prijava              | Obrazec za prijavo                                   |
+| `/registracija`      | Registracija         | Obrazec za registracijo                              |
+| `*`                  | 404                  | Stran za neobstoječe naslove                         |
+
+## Tehnologije
+
+- [React](https://react.dev/) (Vite, predloga React)
+- [React Router](https://reactrouter.com/) – usmerjanje med stranmi
+- CSS s spremenljivkami (brez dodatnih knjižnic), pristop mobile-first
+- [Oxlint](https://oxc.rs/) – preverjanje kode (`npm run lint`)
+
+## Struktura projekta
+
+```
+src/
+├── assets/       slike (plakati zvrsti v SVG)
+├── components/   ponovno uporabne komponente (Gumb, KarticaDogodka, VnosnoPolje …)
+├── data/         testni podatki (dogodki.js)
+├── layouts/      skupna postavitev (Layout z glavo, nogo in Outlet)
+├── pages/        strani aplikacije
+├── utils/        pomožne funkcije (oblikovanje datumov, preverjanje obrazcev)
+├── App.jsx       definicija poti
+├── main.jsx      vstopna točka (BrowserRouter)
+└── index.css     globalni slog in CSS spremenljivke
+```
+
+## Namestitev in zagon
+
+Potrebuješ [Node.js](https://nodejs.org/) (različica 20 ali novejša) in npm.
+
+```bash
+git clone <povezava-do-repozitorija>
+cd ritem
+npm install
+npm run dev
+```
+
+Aplikacija se nato odpre na naslovu, ki ga izpiše Vite (običajno http://localhost:5173).
+
+Ostali ukazi:
+
+```bash
+npm run lint      # preverjanje kode
+npm run build     # izdelava produkcijske različice v mapo dist
+npm run preview   # predogled produkcijske različice
+```
