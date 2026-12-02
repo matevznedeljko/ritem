@@ -1,0 +1,50 @@
+.obrazec-dogodka {
+  display: flex;
+  flex-direction: column;
+  gap: var(--razmik-5);
+  max-width: 52rem;
+}
+
+.obrazec-dogodka__sporocilo:empty {
+  display: none;
+}
+
+.obrazec-dogodka__sklop {
+  padding: var(--razmik-5) var(--razmik-4) var(--razmik-2);
+  border: 1px solid var(--barva-rob);
+  border-radius: var(--zaobljenost-velika);
+  background-color: var(--barva-povrsina);
+}
+
+.obrazec-dogodka__sklop legend {
+  padding-inline: var(--razmik-2);
+  color: var(--barva-poudarek-2);
+  font-family: var(--pisava-naslovi);
+  font-weight: 700;
+}
+
+.obrazec-dogodka__mreza {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--razmik-2) var(--razmik-4);
+}
+
+.obrazec-dogodka__gumbi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--razmik-3);
+}
+
+@media (min-width: 768px) {
+  .obrazec-dogodka__sklop {
+    padding-inline: var(--razmik-5);
+  }
+
+  .obrazec-dogodka__mreza {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .obrazec-dogodka__siroko {
+    grid-column: 1 / -1;
+  }
+}

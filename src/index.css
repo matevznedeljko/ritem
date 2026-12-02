@@ -162,6 +162,14 @@ a:hover {
   padding-block: var(--razmik-7);
 }
 
+/* Navpični sklad elementov z enakim razmikom */
+.sklad {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--razmik-4);
+}
+
 .stevilo-zadetkov {
   margin-bottom: var(--razmik-4);
   color: var(--barva-besedilo-sibko);
