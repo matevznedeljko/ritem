@@ -1,0 +1,42 @@
+.okvir-obrazca {
+  width: min(100% - 2 * var(--razmik-4), 28rem);
+  margin: var(--razmik-6) auto 0;
+  padding: var(--razmik-6) var(--razmik-4);
+  border: 1px solid var(--barva-rob);
+  border-radius: var(--zaobljenost-velika);
+  background-color: var(--barva-povrsina);
+  box-shadow: var(--senca);
+}
+
+.okvir-obrazca__naslov {
+  font-size: var(--velikost-xl);
+}
+
+.okvir-obrazca__opis {
+  margin-top: var(--razmik-2);
+  margin-bottom: var(--razmik-5);
+  color: var(--barva-besedilo-sibko);
+}
+
+.okvir-obrazca__noga {
+  margin-top: var(--razmik-5);
+  padding-top: var(--razmik-4);
+  border-top: 1px solid var(--barva-rob);
+  color: var(--barva-besedilo-sibko);
+  font-size: var(--velikost-s);
+  text-align: center;
+}
+
+/* Skupni slog obrazcev v okvirju */
+.kratek-obrazec {
+  display: flex;
+  flex-direction: column;
+  gap: var(--razmik-2);
+}
+
+@media (min-width: 768px) {
+  .okvir-obrazca {
+    margin-top: var(--razmik-7);
+    padding: var(--razmik-7) var(--razmik-6);
+  }
+}
