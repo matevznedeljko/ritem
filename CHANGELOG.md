@@ -2,6 +2,11 @@
 
 Seznam sprememb aplikacije Ritem. Najnovejše spremembe so na vrhu.
 
+## 2. 12. 2026 – prost vstop na veselice
+
+- Vse veselice imajo zdaj **prost vstop** (Mozirje, Šentjernej, Radenci, Hoče, Prevalje, Komen in Bloke).
+- Plačljiva ostaneta le koncert Večer Avsenikovih melodij in Martinovanje na Bizeljskem, ki nista veselici.
+
 ## 2. 12. 2026 – 12 slovenskih regij
 
 - Aplikacija zdaj uporablja **12 regij**: Gorenjska, Goriška, Jugovzhodna Slovenija, Koroška, Obalno-kraška, Osrednjeslovenska, Podravje, Pomurje, Posavje, Primorsko-notranjska, Savinjska in Zasavje.
