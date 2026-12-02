@@ -1,29 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250">
-  <defs>
-    <linearGradient id="ozadje" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#2b1d0e"/>
-      <stop offset="1" stop-color="#6b4a1f"/>
-    </linearGradient>
-  </defs>
-  <rect width="400" height="250" fill="url(#ozadje)"/>
-  <g stroke="#f5e6c8" stroke-opacity="0.7" stroke-width="2">
+  <rect width="400" height="250" fill="#e9edf8"/>
+  <g stroke="#b9c6ee" stroke-width="2">
     <line x1="30" y1="80" x2="370" y2="80"/>
     <line x1="30" y1="100" x2="370" y2="100"/>
     <line x1="30" y1="120" x2="370" y2="120"/>
     <line x1="30" y1="140" x2="370" y2="140"/>
     <line x1="30" y1="160" x2="370" y2="160"/>
   </g>
-  <g fill="#ffb547">
+  <g fill="#2f4fbf">
     <ellipse cx="110" cy="150" rx="13" ry="9" transform="rotate(-20 110 150)"/>
     <ellipse cx="170" cy="130" rx="13" ry="9" transform="rotate(-20 170 130)"/>
     <ellipse cx="230" cy="110" rx="13" ry="9" transform="rotate(-20 230 110)"/>
     <ellipse cx="290" cy="140" rx="13" ry="9" transform="rotate(-20 290 140)"/>
   </g>
-  <g stroke="#ffb547" stroke-width="3">
+  <g stroke="#2f4fbf" stroke-width="3">
     <line x1="122" y1="147" x2="122" y2="85"/>
     <line x1="182" y1="127" x2="182" y2="65"/>
     <line x1="242" y1="107" x2="242" y2="45"/>
     <line x1="302" y1="137" x2="302" y2="75"/>
   </g>
-  <path d="M122 85 L182 65 M242 45 L302 75" stroke="#ffb547" stroke-width="7"/>
+  <path d="M122 85 L182 65 M242 45 L302 75" stroke="#2f4fbf" stroke-width="7"/>
 </svg>
