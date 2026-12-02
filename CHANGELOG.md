@@ -2,6 +2,14 @@
 
 Seznam sprememb aplikacije Ritem. Najnovejše spremembe so na vrhu.
 
+## 2. 12. 2026 – stare slovenske pokrajine
+
+- Namesto 12 statističnih regij aplikacija zdaj uporablja **9 starih pokrajin**: Bela krajina, Dolenjska, Gorenjska, Koroška, Notranjska, Osrednja Slovenija, Prekmurje, Primorska in Štajerska.
+- Ljubljana z okolico je v **Osrednji Sloveniji**, ker leži na stiku Gorenjske, Notranjske in Dolenjske.
+- Kraji so razporejeni po zgodovinskih mejah: npr. Radenci, Ljutomer in Gornja Radgona (Prlekija) ter Brežice in Bizeljsko spadajo na Štajersko, Krško in Kostanjevica na Krki pa na Dolenjsko.
+- Novi kraji: Vinica, Ribnica, Trebnje, Žužemberk, Logatec, Ig, Škofljica in Brezovica pri Ljubljani (skupaj 101 kraj).
+- Dogodek »Elektronska noč« je premaknjen z Izlak v Hrastnik.
+
 ## 2. 12. 2026 – narodno-zabavna glasba in veselice
 
 - Nova glasbena zvrst **Narodno-zabavna** s svojim plakatom (harmonika).
