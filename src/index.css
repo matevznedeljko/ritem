@@ -1,111 +1,209 @@
+/* =========================================================
+   Ritem – globalni slog
+   Barve, pisave in razmiki so določeni s CSS spremenljivkami.
+   Pristop: mobile-first (osnovni slog velja za telefon,
+   večji zasloni so dodani z min-width poizvedbami).
+   ========================================================= */
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  /* Barve */
+  --barva-ozadje: #0f0d1a;
+  --barva-povrsina: #1a1730;
+  --barva-povrsina-2: #242043;
+  --barva-rob: #3a3563;
+  --barva-besedilo: #f5f3ff;
+  --barva-besedilo-sibko: #bdb8da;
+  --barva-poudarek: #ff4f81;
+  --barva-poudarek-2: #ffb547;
+  --barva-uspeh: #4ade80;
+  --barva-napaka: #ff7a7a;
+  --barva-info: #7cb4ff;
+  --barva-fokus: #ffd166;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* Pisave */
+  --pisava-osnovna: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --pisava-naslovi: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  --velikost-xs: 0.8125rem;
+  --velikost-s: 0.9375rem;
+  --velikost-m: 1rem;
+  --velikost-l: 1.25rem;
+  --velikost-xl: 1.75rem;
+  --velikost-xxl: clamp(2.1rem, 7vw, 3.75rem);
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Razmiki */
+  --razmik-1: 0.25rem;
+  --razmik-2: 0.5rem;
+  --razmik-3: 0.75rem;
+  --razmik-4: 1rem;
+  --razmik-5: 1.5rem;
+  --razmik-6: 2rem;
+  --razmik-7: 3rem;
+  --razmik-8: 4rem;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  /* Ostalo */
+  --zaobljenost: 0.75rem;
+  --zaobljenost-velika: 1.25rem;
+  --zaobljenost-polna: 999px;
+  --senca: 0 12px 32px rgb(0 0 0 / 0.35);
+  --prehod: 200ms ease;
+  --sirina-vsebine: 72rem;
+  --visina-glave: 4rem;
+
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-body {
-  margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
+* {
   margin: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+body {
+  min-height: 100vh;
+  font-family: var(--pisava-osnovna);
+  font-size: var(--velikost-m);
+  line-height: 1.6;
+  color: var(--barva-besedilo);
+  background-color: var(--barva-ozadje);
+  background-image:
+    radial-gradient(circle at 15% -10%, rgb(255 79 129 / 0.18), transparent 40%),
+    radial-gradient(circle at 100% 10%, rgb(255 181 71 / 0.1), transparent 35%);
+  background-repeat: no-repeat;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--pisava-naslovi);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--barva-poudarek-2);
+  text-underline-offset: 0.2em;
+  transition: color var(--prehod);
+}
+
+a:hover {
+  color: var(--barva-poudarek);
+}
+
+:focus-visible {
+  outline: 3px solid var(--barva-fokus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Pomožni razredi */
+.vsebnik {
+  width: min(100% - 2 * var(--razmik-4), var(--sirina-vsebine));
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mreza-kartic {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--razmik-5);
+  padding: 0;
+  list-style: none;
+}
+
+.odsek {
+  padding-block: var(--razmik-7);
+}
+
+.odsek__glava {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--razmik-3);
+  margin-bottom: var(--razmik-5);
+}
+
+.odsek__naslov {
+  font-size: var(--velikost-xl);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --velikost-xl: 2rem;
+  }
+
+  .vsebnik {
+    width: min(100% - 2 * var(--razmik-6), var(--sirina-vsebine));
+  }
+
+  .mreza-kartic {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .mreza-kartic {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
