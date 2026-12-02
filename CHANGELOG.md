@@ -2,6 +2,16 @@
 
 Seznam sprememb aplikacije Ritem. Najnovejše spremembe so na vrhu.
 
+## 2. 12. 2026 – regije in kraji
+
+- Dodanih vseh **12 slovenskih statističnih regij** s 55 kraji (`src/data/regije.js`).
+- Na seznamu dogodkov se **najprej izbere regija, nato kraj** v tej regiji. Pri vsaki regiji in kraju je prikazano število dogodkov.
+- Tudi v obrazcu za dodajanje in urejanje dogodka se najprej izbere regija, nato kraj.
+- **8 novih dogodkov** (skupaj 20), tako da ima vsaka regija vsaj enega: Murska Sobota, Slovenj Gradec, Trbovlje, Brežice, Postojna, Tolmin, Kranj in Velenje.
+- Novi izvajalci: Big Foot Mama, Mi2, Omar Naber, Manca Špik, Orkester Slovenske filharmonije, Pankrti, Nika Zorjan, Hamo & Tribute 2 Love.
+- Na domači strani nov razdelek **Brskaj po regijah**.
+- Kartice in podrobnosti dogodka prikazujejo tudi regijo.
+
 ## 2. 12. 2026 – resnični izvajalci
 
 - Izmišljene izvajalce v testnih podatkih so zamenjali resnični slovenski glasbeniki:

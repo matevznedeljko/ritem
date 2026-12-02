@@ -15,7 +15,8 @@ Kaj je novega v posamezni različici, je zapisano v [CHANGELOG.md](CHANGELOG.md)
 
 - [x] Pregled vseh dogodkov v mreži kartic, razvrščenih po datumu
 - [x] Iskanje po nazivu dogodka in izvajalcih
-- [x] Filtriranje po glasbeni zvrsti in kraju (filtri se shranijo v URL)
+- [x] Filtriranje najprej po regiji, nato po kraju v tej regiji, ter po glasbeni zvrsti (filtri se shranijo v URL)
+- [x] Pregled dogodkov po vseh 12 slovenskih regijah
 - [x] Stran s podrobnostmi dogodka (datum, ura, prizorišče, cena, izvajalci, podobni dogodki)
 - [x] Obrazec za dodajanje in urejanje dogodka s preverjanjem podatkov
 - [x] Obrazca za prijavo in registracijo
@@ -28,8 +29,8 @@ Kaj je novega v posamezni različici, je zapisano v [CHANGELOG.md](CHANGELOG.md)
 
 | Pot                  | Stran                | Opis                                                 |
 | -------------------- | -------------------- | ---------------------------------------------------- |
-| `/`                  | Domača stran         | Uvod, prihajajoči dogodki, zvrsti, poziv organizatorjem |
-| `/dogodki`           | Seznam dogodkov      | Mreža kartic z iskanjem in filtri                    |
+| `/`                  | Domača stran         | Uvod, prihajajoči dogodki, regije, zvrsti, poziv organizatorjem |
+| `/dogodki`           | Seznam dogodkov      | Mreža kartic z iskanjem ter filtri regija → kraj in zvrst |
 | `/dogodki/:id`       | Podrobnosti dogodka  | Dinamična pot – prikaže dogodek glede na `id`        |
 | `/dogodki/:id/uredi` | Urejanje dogodka     | Obrazec, izpolnjen s podatki izbranega dogodka       |
 | `/dodaj-dogodek`     | Dodajanje dogodka    | Prazen obrazec za nov dogodek                        |
@@ -50,7 +51,7 @@ Kaj je novega v posamezni različici, je zapisano v [CHANGELOG.md](CHANGELOG.md)
 src/
 ├── assets/       slike (plakati zvrsti v SVG)
 ├── components/   ponovno uporabne komponente (Gumb, KarticaDogodka, VnosnoPolje …)
-├── data/         testni podatki (dogodki.js)
+├── data/         testni podatki (dogodki.js) in regije s kraji (regije.js)
 ├── layouts/      skupna postavitev (Layout z glavo, nogo in Outlet)
 ├── pages/        strani aplikacije
 ├── utils/        pomožne funkcije (oblikovanje datumov, preverjanje obrazcev)
