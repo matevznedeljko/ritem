@@ -1,0 +1,56 @@
+.noga {
+  margin-top: auto;
+  border-top: 1px solid var(--barva-rob);
+  background-color: var(--barva-povrsina);
+}
+
+.noga__vsebnik {
+  display: grid;
+  gap: var(--razmik-5);
+  padding-block: var(--razmik-6);
+}
+
+.noga__opis {
+  display: grid;
+  gap: var(--razmik-2);
+  color: var(--barva-besedilo-sibko);
+}
+
+.noga__povezave {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--razmik-2) var(--razmik-5);
+  padding: 0;
+  list-style: none;
+}
+
+.noga__povezave a {
+  display: inline-block;
+  padding-block: var(--razmik-1);
+  color: var(--barva-besedilo);
+  text-decoration: none;
+}
+
+.noga__povezave a:hover,
+.noga__povezave a:focus-visible {
+  color: var(--barva-poudarek-2);
+  text-decoration: underline;
+}
+
+.noga__avtorske {
+  padding-top: var(--razmik-4);
+  border-top: 1px solid var(--barva-rob);
+  color: var(--barva-besedilo-sibko);
+  font-size: var(--velikost-xs);
+}
+
+@media (min-width: 768px) {
+  .noga__vsebnik {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+
+  .noga__avtorske {
+    grid-column: 1 / -1;
+  }
+}

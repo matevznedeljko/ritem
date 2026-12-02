@@ -1,0 +1,28 @@
+.glavna {
+  flex: 1;
+  padding-bottom: var(--razmik-7);
+}
+
+.glavna:focus {
+  outline: none;
+}
+
+/* Povezava za preskok na vsebino – vidna samo ob fokusu s tipkovnico */
+.preskoci {
+  position: absolute;
+  top: var(--razmik-2);
+  left: var(--razmik-2);
+  z-index: 100;
+  padding: var(--razmik-2) var(--razmik-4);
+  border-radius: var(--zaobljenost);
+  background-color: var(--barva-poudarek-2);
+  color: var(--barva-ozadje);
+  font-weight: 700;
+  transform: translateY(-200%);
+  transition: transform var(--prehod);
+}
+
+.preskoci:focus {
+  transform: translateY(0);
+  color: var(--barva-ozadje);
+}

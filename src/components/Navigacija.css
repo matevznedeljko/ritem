@@ -1,0 +1,163 @@
+/* Mobile-first: osnovni slog je za telefon (hamburger meni). */
+
+.navigacija__gumb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 2px solid var(--barva-rob);
+  border-radius: var(--zaobljenost);
+  background-color: transparent;
+  color: var(--barva-besedilo);
+  cursor: pointer;
+  transition: border-color var(--prehod), background-color var(--prehod);
+}
+
+.navigacija__gumb:hover,
+.navigacija__gumb:focus-visible {
+  border-color: var(--barva-poudarek);
+  background-color: var(--barva-povrsina-2);
+}
+
+/* Tri črte hamburgerja (srednja + ::before in ::after) */
+.navigacija__crte,
+.navigacija__crte::before,
+.navigacija__crte::after {
+  display: block;
+  width: 1.25rem;
+  height: 2px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transition: transform var(--prehod), background-color var(--prehod);
+}
+
+.navigacija__crte {
+  position: relative;
+}
+
+.navigacija__crte::before,
+.navigacija__crte::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.navigacija__crte::before {
+  top: -6px;
+}
+
+.navigacija__crte::after {
+  top: 6px;
+}
+
+/* Ko je meni odprt, se črte spremenijo v X */
+.navigacija__gumb[aria-expanded='true'] .navigacija__crte {
+  background-color: transparent;
+}
+
+.navigacija__gumb[aria-expanded='true'] .navigacija__crte::before {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.navigacija__gumb[aria-expanded='true'] .navigacija__crte::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+.navigacija__seznam {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--razmik-1);
+  margin: 0;
+  padding: var(--razmik-3) var(--razmik-4) var(--razmik-5);
+  border-bottom: 1px solid var(--barva-rob);
+  background-color: var(--barva-ozadje);
+  box-shadow: var(--senca);
+  list-style: none;
+  /* Zaprt meni je skrit tudi za tipkovnico (visibility) */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  transition:
+    opacity var(--prehod),
+    transform var(--prehod),
+    visibility var(--prehod);
+}
+
+.navigacija__seznam--odprt {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.navigacija__povezava {
+  display: block;
+  padding: var(--razmik-3) var(--razmik-4);
+  border-radius: var(--zaobljenost);
+  color: var(--barva-besedilo);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--prehod), background-color var(--prehod);
+}
+
+.navigacija__povezava:hover,
+.navigacija__povezava:focus-visible {
+  background-color: var(--barva-povrsina-2);
+  color: var(--barva-poudarek-2);
+}
+
+/* Aktivna povezava (NavLink doda razred "active") */
+.navigacija__povezava.active {
+  background-color: rgb(255 79 129 / 0.15);
+  color: var(--barva-poudarek);
+  box-shadow: inset 3px 0 0 var(--barva-poudarek);
+}
+
+.navigacija__povezava--poudarjena {
+  border: 2px solid var(--barva-poudarek);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .navigacija__gumb {
+    display: none;
+  }
+
+  .navigacija__seznam {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--razmik-1);
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  .navigacija__povezava {
+    padding: var(--razmik-2) var(--razmik-3);
+    font-size: var(--velikost-s);
+  }
+
+  .navigacija__povezava.active {
+    box-shadow: inset 0 -3px 0 var(--barva-poudarek);
+  }
+
+  .navigacija__povezava--poudarjena {
+    margin-left: var(--razmik-2);
+    border-radius: var(--zaobljenost-polna);
+    padding-inline: var(--razmik-4);
+  }
+
+  .navigacija__povezava--poudarjena.active {
+    box-shadow: none;
+  }
+}

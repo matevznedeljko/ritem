@@ -1,0 +1,30 @@
+.logotip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--razmik-2);
+  color: var(--barva-besedilo);
+  text-decoration: none;
+  transition: color var(--prehod), transform var(--prehod);
+}
+
+.logotip:hover,
+.logotip:focus-visible {
+  color: var(--barva-poudarek-2);
+}
+
+.logotip:hover .logotip__ikona {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.logotip__ikona {
+  width: 2rem;
+  height: 2rem;
+  transition: transform var(--prehod);
+}
+
+.logotip__besedilo {
+  font-family: var(--pisava-naslovi);
+  font-size: var(--velikost-l);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
