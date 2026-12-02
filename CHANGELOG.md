@@ -2,6 +2,13 @@
 
 Seznam sprememb aplikacije Ritem. Najnovejše spremembe so na vrhu.
 
+## 2. 12. 2026 – bolj umirjen videz
+
+- Namesto temne teme z roza in oranžnimi poudarki ima stran zdaj **svetlo podlago** in **eno samo poudarjeno barvo** (modro).
+- Odstranjeni so vsi barvni prelivi (ozadje, naslov na domači strani, stran 404, poziv za organizatorje).
+- Plakati vseh zvrsti in favicon so prerisani v enotni, umirjeni barvni paleti.
+- Logotip je enobarven, naslovi so v sistemski pisavi.
+
 ## 2. 12. 2026 – prost vstop na veselice
 
 - Vse veselice imajo zdaj **prost vstop** (Mozirje, Šentjernej, Radenci, Hoče, Prevalje, Komen in Bloke).
