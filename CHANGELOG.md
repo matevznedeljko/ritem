@@ -2,6 +2,14 @@
 
 Seznam sprememb aplikacije Ritem. Najnovejše spremembe so na vrhu.
 
+## 2. 12. 2026 – narodno-zabavna glasba in veselice
+
+- Nova glasbena zvrst **Narodno-zabavna** s svojim plakatom (harmonika).
+- **10 veselic** z resničnimi ansambli: Modrijani, Ansambel Saša Avsenika, Ansambel Roka Žlindre, Ansambel Nemir, Veseli Svatje, Ansambel Slovenski zvoki, Alpski kvintet, Atomik Harmonik, Ansambel Petra Finka in Čuki.
+- **Manjši kraji, kjer so veselice:** skupaj 98 krajev (prej 55), npr. Begunje na Gorenjskem, Mozirje, Šentjernej, Bizeljsko, Radenci, Prevalje, Komen in Bloke.
+- **6 novih dogodkov drugih zvrsti** v manjših krajih: Žiri, Kostanjevica na Krki, Divača, Litija, Izlake in Cerkno.
+- Skupaj zdaj **36 dogodkov** v 35 krajih.
+
 ## 2. 12. 2026 – regije in kraji
 
 - Dodanih vseh **12 slovenskih statističnih regij** s 55 kraji (`src/data/regije.js`).
