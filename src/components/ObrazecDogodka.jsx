@@ -169,7 +169,7 @@ function ObrazecDogodka({ zacetneVrednosti = prazenDogodek, urejanje = false, po
               onChange={obSpremembi}
               napaka={napake.izvajalci}
               namig="Več izvajalcev loči z vejico."
-              placeholder="npr. Trio Modra ura, Brass Bled"
+              placeholder="npr. Siddharta, Joker Out"
             />
           </div>
           <div className="obrazec-dogodka__siroko">

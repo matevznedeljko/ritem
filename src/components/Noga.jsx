@@ -28,7 +28,7 @@ function Noga() {
         </nav>
 
         <p className="noga__avtorske">
-          © {leto} Ritem · Šolski projekt pri predmetu Spletne aplikacije. Vsi dogodki so izmišljeni.
+          © {leto} Ritem · Šolski projekt pri predmetu Spletne aplikacije. Izvajalci so resnični, dogodki pa so izmišljeni (testni podatki).
         </p>
       </div>
     </footer>

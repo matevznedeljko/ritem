@@ -15,7 +15,7 @@ function FilterDogodkov({ iskanje, zvrst, kraj, zvrsti, kraji, onSprememba, onPo
           id="iskanje"
           oznaka="Išči po nazivu ali izvajalcu"
           type="search"
-          placeholder="npr. jazz, Ana Vidmar …"
+          placeholder="npr. Siddharta, Kreslin, jazz …"
           value={iskanje}
           onChange={(e) => onSprememba('iskanje', e.target.value)}
         />

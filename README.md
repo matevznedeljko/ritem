@@ -2,7 +2,7 @@
 
 **Ritem** je spletna aplikacija, ki na enem mestu zbira glasbene festivale in koncerte po Sloveniji. Obiskovalci lahko brskajo po dogodkih, jih iščejo po nazivu ali izvajalcu ter filtrirajo po glasbeni zvrsti in kraju. Organizatorji lahko po registraciji dodajajo in urejajo svoje dogodke.
 
-Projekt je nastal pri predmetu Spletne aplikacije (Vaja 7 – frontend spletne aplikacije). Trenutno je izdelan samo uporabniški vmesnik; podatki so testni (vsi dogodki in izvajalci so izmišljeni) in se še ne shranjujejo v bazo.
+Projekt je nastal pri predmetu Spletne aplikacije (Vaja 7 – frontend spletne aplikacije). Trenutno je izdelan samo uporabniški vmesnik; podatki so testni in se še ne shranjujejo v bazo. Izvajalci v testnih podatkih so resnični slovenski glasbeniki (npr. Siddharta, Joker Out, Laibach, Perpetuum Jazzile, Vlado Kreslin), dogodki sami (datumi, cene, prizorišča) pa so izmišljeni.
 
 ## Ciljni uporabniki
 
