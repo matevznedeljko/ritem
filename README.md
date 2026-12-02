@@ -4,6 +4,8 @@
 
 Projekt je nastal pri predmetu Spletne aplikacije (Vaja 7 – frontend spletne aplikacije). Trenutno je izdelan samo uporabniški vmesnik; podatki so testni in se še ne shranjujejo v bazo. Izvajalci v testnih podatkih so resnični slovenski glasbeniki (npr. Siddharta, Joker Out, Laibach, Perpetuum Jazzile, Vlado Kreslin), dogodki sami (datumi, cene, prizorišča) pa so izmišljeni.
 
+Kaj je novega v posamezni različici, je zapisano v [CHANGELOG.md](CHANGELOG.md).
+
 ## Ciljni uporabniki
 
 - **Obiskovalci koncertov in festivalov**, ki iščejo glasbene dogodke v svoji okolici ali po vsej Sloveniji.
