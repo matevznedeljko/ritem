@@ -13,9 +13,14 @@
   padding-bottom: var(--razmik-4);
 }
 
+.filter .polje__izbira:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 @media (min-width: 768px) {
   .filter {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     padding-inline: var(--razmik-5);
   }
 
@@ -31,7 +36,7 @@
 
 @media (min-width: 1280px) {
   .filter {
-    grid-template-columns: 2fr 1fr 1fr auto;
+    grid-template-columns: 1.6fr repeat(3, 1fr) auto;
     align-items: start;
   }
 

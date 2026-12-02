@@ -4,19 +4,37 @@ import FilterDogodkov from '../components/FilterDogodkov.jsx'
 import KarticaDogodka from '../components/KarticaDogodka.jsx'
 import Obvestilo from '../components/Obvestilo.jsx'
 import Gumb from '../components/Gumb.jsx'
-import { dogodki, kraji, zvrsti } from '../data/dogodki.js'
+import { dogodki, zvrsti } from '../data/dogodki.js'
+import { imenaRegij, krajiVRegiji, regijaKraja } from '../data/regije.js'
 import { razvrstiPoDatumu } from '../utils/oblikovanje.js'
 
 const razvrsceniDogodki = razvrstiPoDatumu(dogodki)
 
-// Stran s seznamom vseh dogodkov. Filtri so shranjeni v naslovu (?zvrst=Jazz),
+function prestej(lastnost, vrednost) {
+  return dogodki.filter((dogodek) => dogodek[lastnost] === vrednost).length
+}
+
+// Možnosti za izbiro regije, npr. "Gorenjska (3)".
+const moznostiRegij = imenaRegij.map((regija) => ({
+  vrednost: regija,
+  oznaka: `${regija} (${prestej('regija', regija)})`,
+}))
+
+// Stran s seznamom vseh dogodkov. Filtri so shranjeni v naslovu (?regija=Gorenjska&kraj=Bled),
 // zato jih je mogoče deliti s povezavo. Po povezavi z bazo bo filtriranje
 // potekalo na strežniku.
 function SeznamDogodkov() {
   const [parametri, setParametri] = useSearchParams()
   const iskanje = parametri.get('iskanje') ?? ''
-  const zvrst = parametri.get('zvrst') ?? ''
   const kraj = parametri.get('kraj') ?? ''
+  // Če je v naslovu samo kraj, regijo določimo iz kraja.
+  const regija = parametri.get('regija') ?? regijaKraja(kraj)
+  const zvrst = parametri.get('zvrst') ?? ''
+
+  const moznostiKrajev = krajiVRegiji(regija).map((imeKraja) => ({
+    vrednost: imeKraja,
+    oznaka: `${imeKraja} (${prestej('kraj', imeKraja)})`,
+  }))
 
   function spremeniFilter(kljuc, vrednost) {
     const novi = new URLSearchParams(parametri)
@@ -25,6 +43,10 @@ function SeznamDogodkov() {
     } else {
       novi.delete(kljuc)
     }
+    // Ob menjavi regije izbrani kraj ne velja več.
+    if (kljuc === 'regija') novi.delete('kraj')
+    // Kraj vedno shranimo skupaj z regijo.
+    if (kljuc === 'kraj' && regija) novi.set('regija', regija)
     setParametri(novi, { replace: true })
   }
 
@@ -38,9 +60,10 @@ function SeznamDogodkov() {
       !iskalniNiz ||
       dogodek.naziv.toLocaleLowerCase('sl').includes(iskalniNiz) ||
       dogodek.izvajalci.some((izvajalec) => izvajalec.toLocaleLowerCase('sl').includes(iskalniNiz))
-    const ujemaZvrst = !zvrst || dogodek.zvrst === zvrst
+    const ujemaRegija = !regija || dogodek.regija === regija
     const ujemaKraj = !kraj || dogodek.kraj === kraj
-    return ujemaIskanje && ujemaZvrst && ujemaKraj
+    const ujemaZvrst = !zvrst || dogodek.zvrst === zvrst
+    return ujemaIskanje && ujemaRegija && ujemaKraj && ujemaZvrst
   })
 
   return (
@@ -48,7 +71,7 @@ function SeznamDogodkov() {
       <title>Dogodki – Ritem</title>
       <NaslovStrani
         naslov="Vsi dogodki"
-        podnaslov="Festivali in koncerti po Sloveniji, razvrščeni po datumu. Poišči dogodek po nazivu, izvajalcu, zvrsti ali kraju."
+        podnaslov="Festivali in koncerti po Sloveniji, razvrščeni po datumu. Izberi regijo, ki jo lahko obiščeš, nato še kraj in zvrst."
       >
         <Gumb to="/dodaj-dogodek">+ Dodaj dogodek</Gumb>
       </NaslovStrani>
@@ -56,16 +79,19 @@ function SeznamDogodkov() {
       <div className="vsebnik">
         <FilterDogodkov
           iskanje={iskanje}
-          zvrst={zvrst}
+          regija={regija}
           kraj={kraj}
+          zvrst={zvrst}
+          moznostiRegij={moznostiRegij}
+          moznostiKrajev={moznostiKrajev}
           zvrsti={zvrsti}
-          kraji={kraji}
           onSprememba={spremeniFilter}
           onPonastavi={ponastaviFiltre}
         />
 
         <p className="stevilo-zadetkov" role="status">
           Najdenih dogodkov: <strong>{filtrirani.length}</strong>
+          {regija && ` · ${kraj || regija}`}
         </p>
 
         {filtrirani.length > 0 ? (
@@ -78,7 +104,11 @@ function SeznamDogodkov() {
           </ul>
         ) : (
           <Obvestilo naslov="Ni zadetkov">
-            <p>Nobeden od dogodkov ne ustreza izbranim filtrom. Poskusi z drugim iskalnim nizom ali počisti filtre.</p>
+            <p>
+              {kraj
+                ? `V kraju ${kraj} trenutno ni dogodkov, ki bi ustrezali izbranim filtrom. Poskusi z drugim krajem v regiji ali počisti filtre.`
+                : 'Nobeden od dogodkov ne ustreza izbranim filtrom. Poskusi z drugim iskalnim nizom ali počisti filtre.'}
+            </p>
           </Obvestilo>
         )}
       </div>
