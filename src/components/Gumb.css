@@ -1,0 +1,94 @@
+.gumb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--razmik-2);
+  min-height: 2.75rem;
+  padding: var(--razmik-3) var(--razmik-5);
+  border: 2px solid transparent;
+  border-radius: var(--zaobljenost-polna);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--prehod),
+    color var(--prehod),
+    border-color var(--prehod),
+    transform var(--prehod),
+    box-shadow var(--prehod);
+}
+
+.gumb:hover {
+  transform: translateY(-2px);
+}
+
+.gumb:active {
+  transform: translateY(0);
+}
+
+.gumb:focus-visible {
+  outline: 3px solid var(--barva-fokus);
+  outline-offset: 3px;
+}
+
+.gumb:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Vrste */
+.gumb--primarni {
+  background-color: var(--barva-poudarek);
+  color: var(--barva-ozadje);
+  box-shadow: 0 6px 18px rgb(255 79 129 / 0.3);
+}
+
+.gumb--primarni:hover,
+.gumb--primarni:focus-visible {
+  background-color: var(--barva-poudarek-2);
+  color: var(--barva-ozadje);
+  box-shadow: 0 8px 22px rgb(255 181 71 / 0.35);
+}
+
+.gumb--sekundarni {
+  background-color: transparent;
+  color: var(--barva-besedilo);
+  border-color: var(--barva-rob);
+}
+
+.gumb--sekundarni:hover,
+.gumb--sekundarni:focus-visible {
+  border-color: var(--barva-poudarek);
+  color: var(--barva-poudarek);
+}
+
+.gumb--nevarni {
+  background-color: transparent;
+  color: var(--barva-napaka);
+  border-color: var(--barva-napaka);
+}
+
+.gumb--nevarni:hover,
+.gumb--nevarni:focus-visible {
+  background-color: var(--barva-napaka);
+  color: var(--barva-ozadje);
+}
+
+/* Velikosti */
+.gumb--majhen {
+  min-height: 2.25rem;
+  padding: var(--razmik-2) var(--razmik-4);
+  font-size: var(--velikost-s);
+}
+
+.gumb--velik {
+  padding: var(--razmik-4) var(--razmik-6);
+  font-size: var(--velikost-l);
+}
+
+.gumb--polna-sirina {
+  width: 100%;
+}

@@ -1,0 +1,18 @@
+.znacka {
+  display: inline-block;
+  padding: var(--razmik-1) var(--razmik-3);
+  border: 1px solid var(--barva-rob);
+  border-radius: var(--zaobljenost-polna);
+  background-color: var(--barva-povrsina-2);
+  color: var(--barva-besedilo-sibko);
+  font-size: var(--velikost-xs);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.znacka--poudarjena {
+  border-color: transparent;
+  background-color: rgb(255 79 129 / 0.15);
+  color: var(--barva-poudarek);
+}

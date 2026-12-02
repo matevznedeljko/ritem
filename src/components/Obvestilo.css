@@ -1,0 +1,41 @@
+.obvestilo {
+  padding: var(--razmik-4);
+  border: 1px solid;
+  border-left-width: 5px;
+  border-radius: var(--zaobljenost);
+  background-color: var(--barva-povrsina);
+}
+
+.obvestilo__naslov {
+  margin-bottom: var(--razmik-1);
+  font-weight: 700;
+}
+
+.obvestilo__vsebina {
+  color: var(--barva-besedilo-sibko);
+  font-size: var(--velikost-s);
+}
+
+.obvestilo--info {
+  border-color: var(--barva-info);
+}
+
+.obvestilo--info .obvestilo__naslov {
+  color: var(--barva-info);
+}
+
+.obvestilo--uspeh {
+  border-color: var(--barva-uspeh);
+}
+
+.obvestilo--uspeh .obvestilo__naslov {
+  color: var(--barva-uspeh);
+}
+
+.obvestilo--napaka {
+  border-color: var(--barva-napaka);
+}
+
+.obvestilo--napaka .obvestilo__naslov {
+  color: var(--barva-napaka);
+}
