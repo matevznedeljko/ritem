@@ -22,7 +22,7 @@ Kaj je novega v posamezni različici, je zapisano v [CHANGELOG.md](CHANGELOG.md)
 - [x] Obrazca za prijavo in registracijo
 - [ ] Shranjevanje dogodkov v bazo podatkov (backend)
 - [ ] Prava prijava in registracija uporabnikov
-- [ ] Brisanje dogodkov in nalaganje lastnih plakatov
+- [ ] Brisanje dogodkov in nalaganje lastnih fotografij
 - [ ] Seznam priljubljenih dogodkov za prijavljene uporabnike
 
 ## Strani
@@ -45,11 +45,15 @@ Kaj je novega v posamezni različici, je zapisano v [CHANGELOG.md](CHANGELOG.md)
 - CSS s spremenljivkami (brez dodatnih knjižnic), pristop mobile-first
 - [Oxlint](https://oxc.rs/) – preverjanje kode (`npm run lint`)
 
+## Fotografije
+
+Fotografije dogodkov so z [Wikimedia Commons](https://commons.wikimedia.org/) in so obrezane na enotno velikost. Avtor, licenca in povezava do izvirnika so zapisani v `src/data/dogodki.js` (polje `slikaVir`) in prikazani pod sliko na strani s podrobnostmi dogodka. Kjer proste fotografije izvajalca ni bilo, je uporabljena tematska fotografija (npr. harmonikar, vinogradi, občinstvo).
+
 ## Struktura projekta
 
 ```
 src/
-├── assets/       slike (plakati zvrsti v SVG)
+├── assets/       fotografije dogodkov (dogodki/)
 ├── components/   ponovno uporabne komponente (Gumb, KarticaDogodka, VnosnoPolje …)
 ├── data/         testni podatki (dogodki.js) in regije s kraji (regije.js)
 ├── layouts/      skupna postavitev (Layout z glavo, nogo in Outlet)
@@ -65,7 +69,7 @@ src/
 Potrebuješ [Node.js](https://nodejs.org/) (različica 20 ali novejša) in npm.
 
 ```bash
-git clone <povezava-do-repozitorija>
+git clone https://github.com/matevznedeljko/ritem.git
 cd ritem
 npm install
 npm run dev

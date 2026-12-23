@@ -2,6 +2,13 @@
 
 Seznam sprememb aplikacije Ritem. Najnovejše spremembe so na vrhu.
 
+## 23. 12. 2026 – prave fotografije dogodkov
+
+- Vseh 36 dogodkov ima namesto risanih plakatov **svojo pravo fotografijo**, večinoma izvajalcev na odru (Joker Out, Laibach, Magnifico, Siddharta, Modrijani, Čuki …).
+- Fotografije so z Wikimedia Commons; pod sliko na strani dogodka so navedeni **avtor, licenca in povezava do izvirnika**.
+- Vsaka fotografija ima svoj opis za bralnike zaslona (`alt`).
+- Risani plakati zvrsti so odstranjeni.
+
 ## 2. 12. 2026 – bolj umirjen videz
 
 - Namesto temne teme z roza in oranžnimi poudarki ima stran zdaj **svetlo podlago** in **eno samo poudarjeno barvo** (modro).
