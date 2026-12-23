@@ -6,14 +6,14 @@ import './KarticaDogodka.css'
 // Ponovno uporabna kartica, ki prikaže povzetek enega dogodka.
 // Podatke prejme prek propa "dogodek".
 function KarticaDogodka({ dogodek }) {
-  const { id, naziv, vrsta, zvrst, kraj, regija, datum, cena, slika, opis } = dogodek
+  const { id, naziv, vrsta, zvrst, kraj, regija, datum, cena, slika, slikaOpis, opis } = dogodek
 
   return (
     <article className="kartica">
       <img
         className="kartica__slika"
         src={slika}
-        alt={`Plakat dogodka ${naziv}`}
+        alt={slikaOpis}
         width="400"
         height="250"
         loading="lazy"

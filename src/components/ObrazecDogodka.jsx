@@ -194,15 +194,15 @@ function ObrazecDogodka({ zacetneVrednosti = prazenDogodek, urejanje = false, po
           <div className="obrazec-dogodka__siroko">
             <VnosnoPolje
               id="slika"
-              oznaka="Povezava do plakata"
+              oznaka="Povezava do fotografije"
               type="url"
               value={vrednosti.slika}
               onChange={obSpremembi}
               napaka={napake.slika}
               namig={
                 urejanje
-                  ? 'Neobvezno. Če polje pustiš prazno, ostane trenutni plakat.'
-                  : 'Neobvezno. Če polje pustiš prazno, se uporabi privzeti plakat zvrsti.'
+                  ? 'Neobvezno. Če polje pustiš prazno, ostane trenutna fotografija.'
+                  : 'Neobvezno. Če polje pustiš prazno, se uporabi privzeta fotografija.'
               }
               placeholder="https://…"
             />

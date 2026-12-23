@@ -67,13 +67,24 @@ function PodrobnostiDogodka() {
         </nav>
 
         <article className="podrobnosti__clanek">
-          <img
-            className="podrobnosti__slika"
-            src={dogodek.slika}
-            alt={`Plakat dogodka ${dogodek.naziv}`}
-            width="800"
-            height="500"
-          />
+          <figure className="podrobnosti__figura">
+            <img
+              className="podrobnosti__slika"
+              src={dogodek.slika}
+              alt={dogodek.slikaOpis}
+              width="800"
+              height="500"
+            />
+            <figcaption className="podrobnosti__vir">
+              {dogodek.slikaOpis}. Foto: <a href={dogodek.slikaVir.povezava}>{dogodek.slikaVir.avtor}</a>,{' '}
+              {dogodek.slikaVir.licencaUrl ? (
+                <a href={dogodek.slikaVir.licencaUrl}>{dogodek.slikaVir.licenca}</a>
+              ) : (
+                dogodek.slikaVir.licenca
+              )}
+              , obrezano
+            </figcaption>
+          </figure>
 
           <div className="podrobnosti__glavno">
             <div className="podrobnosti__znacke">

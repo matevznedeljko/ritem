@@ -30,6 +30,16 @@
   gap: var(--razmik-5);
 }
 
+.podrobnosti__figura {
+  margin: 0;
+}
+
+.podrobnosti__vir {
+  margin-top: var(--razmik-2);
+  color: var(--barva-besedilo-sibko);
+  font-size: var(--velikost-xs);
+}
+
 .podrobnosti__slika {
   width: 100%;
   aspect-ratio: 8 / 5;
@@ -134,7 +144,7 @@
     gap: var(--razmik-7);
   }
 
-  .podrobnosti__slika {
+  .podrobnosti__figura {
     position: sticky;
     top: calc(var(--visina-glave) + var(--razmik-5));
   }
