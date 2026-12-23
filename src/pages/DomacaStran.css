@@ -1,5 +1,14 @@
-/* Uvodni del domače strani */
+/* Uvodni del domače strani: svetlo besedilo na potemnjeni fotografiji občinstva */
 .uvod {
+  --barva-uvod-ozadje: 14 17 26;
+  --barva-uvod-besedilo: #ffffff;
+  --barva-uvod-sibko: #dfe3ec;
+  --barva-fokus: #ffffff;
+
+  background:
+    linear-gradient(rgb(var(--barva-uvod-ozadje) / 0.72), rgb(var(--barva-uvod-ozadje) / 0.72)),
+    url('../assets/uvod-obcinstvo.jpg') center / cover rgb(var(--barva-uvod-ozadje));
+  color: var(--barva-uvod-besedilo);
   padding-block: var(--razmik-7) var(--razmik-6);
 }
 
@@ -11,7 +20,7 @@
 }
 
 .uvod__nadnaslov {
-  color: var(--barva-poudarek-2);
+  color: var(--barva-uvod-sibko);
   font-size: var(--velikost-s);
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -25,12 +34,15 @@
 }
 
 .uvod__poudarek {
-  color: var(--barva-poudarek);
+  text-decoration: underline;
+  text-decoration-color: var(--barva-poudarek);
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.12em;
 }
 
 .uvod__besedilo {
   max-width: 38rem;
-  color: var(--barva-besedilo-sibko);
+  color: var(--barva-uvod-sibko);
   font-size: var(--velikost-l);
 }
 
@@ -47,16 +59,26 @@
   gap: var(--razmik-3) var(--razmik-6);
   margin-top: var(--razmik-5);
   padding: 0;
-  color: var(--barva-besedilo-sibko);
+  color: var(--barva-uvod-sibko);
   list-style: none;
 }
 
 .uvod__statistika strong {
   display: block;
-  color: var(--barva-besedilo);
+  color: var(--barva-uvod-besedilo);
   font-family: var(--pisava-naslovi);
   font-size: var(--velikost-xl);
   line-height: 1;
+}
+
+.uvod__vir,
+.uvod__vir a {
+  color: var(--barva-uvod-sibko);
+  font-size: var(--velikost-xs);
+}
+
+.uvod__vir a:hover {
+  color: var(--barva-uvod-besedilo);
 }
 
 /* Zvrsti */
@@ -174,7 +196,7 @@
 
 @media (min-width: 768px) {
   .uvod {
-    padding-block: var(--razmik-8) var(--razmik-7);
+    padding-block: var(--razmik-8) var(--razmik-6);
   }
 
   .zvrsti {
@@ -198,6 +220,13 @@
 }
 
 @media (min-width: 1280px) {
+  /* Besedilo je levo, zato je desna stran fotografije lahko svetlejša */
+  .uvod {
+    background:
+      linear-gradient(90deg, rgb(var(--barva-uvod-ozadje) / 0.85) 25%, rgb(var(--barva-uvod-ozadje) / 0.3)),
+      url('../assets/uvod-obcinstvo.jpg') center / cover rgb(var(--barva-uvod-ozadje));
+  }
+
   .zvrsti {
     grid-template-columns: repeat(7, 1fr);
   }

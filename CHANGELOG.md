@@ -8,6 +8,7 @@ Seznam sprememb aplikacije Ritem. Najnovejše spremembe so na vrhu.
 - Fotografije so z Wikimedia Commons; pod sliko na strani dogodka so navedeni **avtor, licenca in povezava do izvirnika**.
 - Vsaka fotografija ima svoj opis za bralnike zaslona (`alt`).
 - Risani plakati zvrsti so odstranjeni.
+- Naslov na domači strani ima v ozadju **fotografijo koncertnega občinstva** s festivala v Tolminu.
 
 ## 2. 12. 2026 – bolj umirjen videz
 

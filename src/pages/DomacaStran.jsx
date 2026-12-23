@@ -54,6 +54,11 @@ function DomacaStran() {
               </li>
             ))}
           </ul>
+
+          <p className="uvod__vir">
+            Foto: <a href="https://commons.wikimedia.org/wiki/File:Crowd_at_2012_Metalcamp.jpg">Capture The Uncapturable</a>,{' '}
+            <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, obrezano in potemnjeno
+          </p>
         </div>
       </section>
 
